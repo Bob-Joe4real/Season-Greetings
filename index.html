@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #0b1d3a, #123456);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header{
+    text-align:center;
+    padding:40px 20px;
+    animation: fadeDown 1.5s ease;
+}
+
+header h1{
+    font-size:2.8rem;
+    color:#ffeb3b;
+    letter-spacing:2px;
+    text-shadow:0 0 15px rgba(255,235,59,.7);
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.1rem;
+}
+
+/* ===== GALLERY ===== */
+.gallery-wrapper{
+    padding:30px 20px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.gallery{
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    padding-bottom:20px;
+}
+
+.gallery::-webkit-scrollbar{
+    height:8px;
+}
+.gallery::-webkit-scrollbar-thumb{
+    background:#ffeb3b;
+    border-radius:10px;
+}
+
+/* ===== CARD ===== */
+.card{
+    min-width:280px;
+    background:rgba(255,255,255,0.1);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+    transform:translateY(50px);
+    opacity:0;
+    animation: slideUp 1s forwards;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card .text{
+    padding:15px;
+    text-align:center;
+}
+
+.card .text h3{
+    color:#ffeb3b;
+    margin-bottom:8px;
+}
+
+/* ===== HOVER ===== */
+.card:hover{
+    transform:scale(1.05);
+    transition:0.4s ease;
+}
+
+/* ===== SNOW ===== */
+.snow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1000;
+}
+
+.snow span{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation: snowFall linear infinite;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideUp{
+    to{ transform:translateY(0); opacity:1; }
+}
+
+@keyframes fadeDown{
+    from{ opacity:0; transform:translateY(-30px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+@keyframes snowFall{
+    0%{ transform:translateY(-10px); }
+    100%{ transform:translateY(100vh); }
+}
+
+@media(max-width:600px){
+    header h1{ font-size:2rem; }
+    .card{ min-width:240px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔊 BACKGROUND MUSIC -->
+<audio id="bgMusic" autoplay loop muted>
+    <source src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_6e94e6f46f.mp3?filename=christmas-background-music-121817.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+    <h1>🎄 MERRY CHRISTMAS TO YOU 🎄</h1>
+    <p>May your season be filled with joy, love and peace</p>
+</header>
+
+<div class="gallery-wrapper">
+<div class="gallery" id="gallery">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1608889175250-c3b0c1667c34">
+<div class="text">
+<h3>Season’s Greetings</h3>
+<p>May your heart be light and your days be bright.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf">
+<div class="text">
+<h3>Joy & Peace</h3>
+<p>Wishing you love, peace and happiness.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543">
+<div class="text">
+<h3>Warm Wishes</h3>
+<p>May Christmas fill your home with laughter.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750">
+<div class="text">
+<h3>Happy Holidays</h3>
+<p>Sending blessings to you and your family.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="snow" id="snow"></div>
+
+<script>
+// ===== AUTO SCROLL =====
+const gallery = document.getElementById("gallery");
+let scrollAmount = 0;
+
+setInterval(()=>{
+    scrollAmount += 300;
+    if(scrollAmount >= gallery.scrollWidth){
+        scrollAmount = 0;
+    }
+    gallery.scrollTo({ left: scrollAmount, behavior: "smooth" });
+}, 4000);
+
+// ===== SNOW =====
+const snowContainer = document.getElementById("snow");
+for(let i=0;i<60;i++){
+    let s = document.createElement("span");
+    s.style.left = Math.random()*100 + "vw";
+    s.style.animationDuration = (Math.random()*5+5)+"s";
+    s.style.opacity = Math.random();
+    s.style.width = s.style.height = Math.random()*6+2+"px";
+    snowContainer.appendChild(s);
+}
+
+// ===== AUTO-UNMUTE ON FIRST INTERACTION =====
+const music = document.getElementById("bgMusic");
+document.addEventListener("click", ()=>{
+    music.muted = false;
+    music.play();
+},{ once:true });
+</script>
+
+</body>
+</html>
